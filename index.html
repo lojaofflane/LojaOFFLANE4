@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OFFLANE a melhor loja de campinas • By: Gil &amp; Vitor</title>
+  <title>OFFLANE a melhor loja de campinas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,18 +18,16 @@
     }
 
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.78);
-      --glass-strong: rgba(255, 255, 255, 0.94);
+      --glass-bg: rgba(255, 255, 255, 0.82);
       --glass-border: rgba(255, 255, 255, 0.72);
-      --primary: #2563eb;
-      --accent: #7c3aed;
+      --primary: #1e3a8a;
+      --accent: #6d28d9;
       --success: #059669;
-      --oferta: #ea580c;
       --danger: #dc2626;
       --text: #0f172a;
       --muted: #475569;
-      --radius-md: 20px;
-      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
       --shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
       --font-display: "Plus Jakarta Sans", "Segoe UI", sans-serif;
       --font-body: "Inter", "Segoe UI", sans-serif;
@@ -38,47 +36,31 @@
     body {
       font-family: var(--font-body);
       color: var(--text);
-      line-height: 1.55;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background-color: #dbeafe;
+      background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 50%, #ffedd5 100%);
+      padding-bottom: 3rem;
     }
 
-    body.pagina-principal {
-      background-image:
-        linear-gradient(135deg, rgba(30, 58, 138, 0.14) 0%, rgba(124, 58, 237, 0.1) 50%, rgba(249, 115, 22, 0.12) 100%),
-        url("https://img.freepik.com/vetores-premium/fundo-cinza-as-melhores-fotos-de-banco-de-imagens-imagens-hd-download-de-papel-de-parede-gratis_703129-300.jpg");
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-    }
-
-    h1, h2, h3, .nav-btn, .btn-sacola, .btn-success {
-      font-family: var(--font-display);
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 1.2rem;
-      width: 100%;
-    }
-
-    .header {
-      background: linear-gradient(120deg, rgba(15, 23, 42, 0.88), rgba(30, 58, 138, 0.84), rgba(109, 40, 217, 0.82));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      padding: 1rem 0;
+    .topo-vidro {
       position: sticky;
       top: 0;
-      z-index: 20;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+      z-index: 30;
+      background: linear-gradient(
+        120deg,
+        rgba(15, 23, 42, 0.92),
+        rgba(30, 58, 138, 0.88),
+        rgba(109, 40, 217, 0.86)
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #fff;
+      box-shadow: var(--shadow);
+      padding: 1rem 1.2rem;
     }
 
-    .header-content {
+    .topo-inner {
+      max-width: 1160px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -86,120 +68,63 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
+    .marca-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.3rem;
+      color: #fde68a;
     }
 
-    .logo-box {
-      position: relative;
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #fbbf24, #f97316);
-      color: #0f172a;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.55);
-      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
-      flex-shrink: 0;
-    }
-
-    .logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .logo-fallback {
-      display: none;
+    .marca h1 {
       font-family: var(--font-display);
-      font-weight: 800;
-    }
-
-    .logo-box.sem-img img {
-      display: none;
-    }
-
-    .logo-box.sem-img .logo-fallback {
-      display: block;
-    }
-
-    .brand h1 {
-      font-size: 1.28rem;
-      letter-spacing: -0.02em;
+      font-size: 1.3rem;
       line-height: 1.2;
     }
 
-    .brand .by-linha {
-      font-size: 0.86rem;
-      color: #fde68a;
-      font-weight: 600;
+    .subtitulo {
+      font-size: 0.84rem;
+      color: #e2e8f0;
       margin-top: 0.15rem;
     }
 
-    .nav {
+    .menu-abas {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
 
-    .nav-btn {
+    .nav-btn,
+    .btn-carrinho {
+      border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      backdrop-filter: blur(8px);
-      padding: 0.58rem 1.15rem;
+      color: #fff;
+      padding: 0.52rem 0.95rem;
       border-radius: 999px;
-      cursor: pointer;
+      font-family: var(--font-display);
       font-weight: 700;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-      transform: translateY(-2px);
-    }
-
-    .nav-btn.active {
-      background: #ffffff;
-      color: #1e3a8a;
-      border-color: #ffffff;
-      box-shadow: 0 6px 16px rgba(255, 255, 255, 0.25);
-    }
-
-    .nav-ofertas.active {
-      background: linear-gradient(135deg, #fb923c, #ea580c);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    .btn-sacola {
-      background: rgba(16, 185, 129, 0.3);
-      color: #ffffff;
-      border: 1px solid rgba(110, 231, 183, 0.75);
-      backdrop-filter: blur(8px);
-      padding: 0.58rem 1.2rem;
-      border-radius: 999px;
+      font-size: 0.86rem;
       cursor: pointer;
-      font-weight: 700;
-      transition: all 0.2s ease;
+      text-decoration: none;
+      transition: 0.18s ease;
     }
 
-    .btn-sacola:hover {
-      background: rgba(16, 185, 129, 0.52);
-      transform: translateY(-2px);
+    .nav-btn.active,
+    .nav-btn:hover,
+    .btn-carrinho:hover {
+      background: #fff;
+      color: var(--primary);
     }
 
-    main {
-      padding: 2rem 0 3.5rem;
-      flex: 1;
+    .container {
+      max-width: 1160px;
+      margin: 1.5rem auto 0;
+      padding: 0 1rem;
     }
 
     .tab-section {
@@ -210,84 +135,34 @@
       display: block;
     }
 
-    .banner-boas-vindas {
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.88), rgba(239, 246, 255, 0.84), rgba(254, 243, 199, 0.82));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      padding: 1.8rem 2rem;
-      margin-bottom: 1.8rem;
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1.2rem;
+      gap: 0.8rem;
+      margin-bottom: 1.1rem;
       flex-wrap: wrap;
-      box-shadow: var(--shadow);
     }
 
-    .selo-bairro {
-      display: inline-block;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.28rem 0.8rem;
-      border-radius: 999px;
-      margin-bottom: 0.65rem;
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
     }
 
-    .banner-boas-vindas h2 {
-      font-size: 1.5rem;
-      letter-spacing: -0.02em;
-      color: #0f172a;
-    }
-
-    .banner-boas-vindas p {
-      color: var(--muted);
-      font-size: 0.96rem;
-      margin-top: 0.3rem;
-    }
-
-    .section-header {
+    .pill-info {
       background: var(--glass-bg);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--glass-border);
-      border-radius: var(--radius-md);
-      padding: 1.2rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.4rem;
-      gap: 1rem;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow);
-    }
-
-    .badge-info,
-    .badge-oferta {
-      padding: 0.4rem 0.95rem;
+      padding: 0.35rem 0.8rem;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 700;
-    }
-
-    .badge-info {
-      background: rgba(37, 99, 235, 0.14);
-      color: #1d4ed8;
-      border: 1px solid rgba(37, 99, 235, 0.3);
-    }
-
-    .badge-oferta {
-      background: rgba(234, 88, 12, 0.14);
-      color: #c2410c;
-      border: 1px solid rgba(234, 88, 12, 0.35);
+      color: var(--muted);
     }
 
     .grade-produtos {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 1.4rem;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.1rem;
     }
 
     .card-produto {
@@ -295,28 +170,20 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
+      border-radius: var(--radius-md);
       overflow: hidden;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .card-produto:hover {
-      transform: translateY(-5px);
-      background: var(--glass-strong);
-      box-shadow: 0 22px 42px rgba(15, 23, 42, 0.18);
     }
 
     .card-img-wrap {
       position: relative;
-      height: 195px;
-      margin: 0.7rem 0.7rem 0;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
-      display: grid;
-      place-items: center;
+      height: 190px;
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
     }
 
@@ -327,435 +194,361 @@
     }
 
     .sem-foto {
-      color: #4338ca;
+      color: var(--muted);
+      font-size: 0.86rem;
       font-weight: 600;
-      font-size: 0.9rem;
     }
 
     .tag-desconto {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: linear-gradient(135deg, #f97316, #dc2626);
+      top: 0.65rem;
+      left: 0.65rem;
+      background: var(--accent);
       color: #fff;
-      font-size: 0.8rem;
+      font-family: var(--font-display);
+      font-size: 0.76rem;
       font-weight: 800;
-      padding: 0.26rem 0.7rem;
+      padding: 0.25rem 0.6rem;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
     }
 
     .card-body {
-      padding: 1.05rem 1.2rem 1.25rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
+      gap: 0.45rem;
       flex: 1;
-      gap: 0.5rem;
     }
 
     .card-body h3 {
-      font-size: 1.1rem;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
     }
 
     .card-desc {
       color: var(--muted);
-      font-size: 0.9rem;
-      flex: 1;
+      font-size: 0.86rem;
+      line-height: 1.35;
     }
 
     .estoque-txt {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: #334155;
+      color: var(--muted);
     }
 
     .preco-box {
       display: flex;
       align-items: baseline;
       gap: 0.5rem;
-      margin: 0.2rem 0 0.4rem;
+      margin-top: auto;
+      padding-top: 0.35rem;
     }
 
     .preco-antigo {
+      font-size: 0.82rem;
+      color: var(--muted);
       text-decoration: line-through;
-      color: #64748b;
-      font-size: 0.88rem;
     }
 
     .preco-atual {
       font-family: var(--font-display);
-      font-size: 1.3rem;
+      font-size: 1.1rem;
       font-weight: 800;
-      color: var(--success);
+      color: var(--text);
     }
 
-    .btn-success {
-      width: 100%;
-      background: rgba(5, 150, 105, 0.18);
-      color: #065f46;
-      border: 1px solid rgba(5, 150, 105, 0.45);
+    .btn-success,
+    .btn-primario,
+    .btn-secundario {
       border-radius: 999px;
-      padding: 0.65rem 1rem;
+      font-family: var(--font-display);
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 0.62rem 1rem;
+      font-size: 0.88rem;
+      transition: 0.16s ease;
     }
 
-    .btn-success:hover:not(:disabled) {
-      background: rgba(5, 150, 105, 0.32);
-      transform: translateY(-1px);
+    .btn-success,
+    .btn-primario {
+      border: 1px solid rgba(5, 150, 105, 0.45);
+      background: rgba(5, 150, 105, 0.22);
+      color: #065f46;
+      width: 100%;
     }
 
-    .btn-success:disabled {
+    .btn-success:hover:not(:disabled),
+    .btn-primario:hover:not(:disabled) {
+      background: rgba(5, 150, 105, 0.34);
+    }
+
+    .btn-success:disabled,
+    .btn-primario:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
 
-    .estado-vazio {
-      grid-column: 1 / -1;
-      background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      border: 2px dashed rgba(37, 99, 235, 0.35);
-      border-radius: var(--radius-lg);
-      padding: 3rem 1.2rem;
-      text-align: center;
-      color: #334155;
-      font-weight: 600;
-      font-size: 1rem;
+    .btn-secundario {
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text);
     }
 
-    /* Sacola lateral */
-    aside {
-      position: fixed;
-      top: 0.85rem;
-      right: 0.85rem;
-      width: 370px;
-      max-width: calc(100vw - 1.7rem);
-      height: calc(100vh - 1.7rem);
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+    .estado-vazio {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .checkout-card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
-      box-shadow: -10px 0 34px rgba(15, 23, 42, 0.2);
-      padding: 1.4rem;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .checkout-card h2 {
+      font-family: var(--font-display);
+      margin-bottom: 0.3rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .small {
+      font-size: 0.78rem;
+    }
+
+    .resumo-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin: 1rem 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease;
-      z-index: 40;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .campo label {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .campo input {
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      background: rgba(255, 255, 255, 0.94);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+    }
+
+    .erro-txt {
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 700;
+      min-height: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .checkout-acoes {
+      display: flex;
+      gap: 0.65rem;
+    }
+
+    .pix-chave-box {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.8rem;
+    }
+
+    .pix-chave-box code {
+      background: rgba(15, 23, 42, 0.06);
+      padding: 0.55rem 0.7rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      word-break: break-all;
+    }
+
+    .status-pix {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--success);
+      min-height: 1rem;
+    }
+
+    .carrinho-painel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(390px, 100vw);
+      height: 100vh;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: -12px 0 32px rgba(15, 23, 42, 0.18);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease;
     }
 
     .carrinho-fechado {
-      transform: translateX(calc(100% + 2rem));
+      transform: translateX(105%);
     }
 
     .carrinho-topo {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
       padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.12);
     }
 
-    .btn-icon {
-      background: rgba(15, 23, 42, 0.08);
-      border: none;
+    .carrinho-topo h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+    }
+
+    .btn-fechar {
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      background: transparent;
       border-radius: 999px;
       width: 34px;
       height: 34px;
-      font-size: 1rem;
       cursor: pointer;
+      font-weight: 700;
     }
 
-    #itens-carrinho {
+    .lista-sacola {
       list-style: none;
       flex: 1;
       overflow-y: auto;
-      margin: 1rem 0;
+      padding: 0.9rem 0;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.7rem;
     }
 
     .item-sacola-card {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 16px;
-      padding: 0.7rem 0.8rem;
+      background: rgba(248, 250, 252, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      padding: 0.75rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
     .item-sacola-topo {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 0.5rem;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .item-sacola-acoes {
       display: flex;
-      gap: 0.4rem;
+      gap: 0.45rem;
+      flex-wrap: wrap;
     }
 
-    .btn-mini {
-      border: 1px solid rgba(5, 150, 105, 0.45);
-      background: rgba(5, 150, 105, 0.16);
-      color: #065f46;
+    .btn-mini,
+    .btn-mini-remover {
       border-radius: 999px;
-      padding: 0.34rem 0.7rem;
+      padding: 0.35rem 0.7rem;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-mini:hover {
-      background: rgba(5, 150, 105, 0.28);
+    .btn-mini {
+      border: 1px solid rgba(30, 58, 138, 0.35);
+      background: rgba(30, 58, 138, 0.1);
+      color: var(--primary);
     }
 
     .btn-mini-remover {
       border: 1px solid rgba(220, 38, 38, 0.35);
       background: rgba(220, 38, 38, 0.1);
-      color: #991b1b;
-      border-radius: 999px;
-      padding: 0.34rem 0.65rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .total-linha {
-      font-size: 1.15rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .small {
-      font-size: 0.82rem;
-      margin-bottom: 0.7rem;
+      color: var(--danger);
     }
 
     .carrinho-rodape {
+      border-top: 1px solid rgba(15, 23, 42, 0.12);
+      padding-top: 0.85rem;
+    }
+
+    .total-linha {
       display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      background: rgba(15, 23, 42, 0.08);
-      color: var(--text);
-      border: 1px solid rgba(15, 23, 42, 0.2);
-      border-radius: 999px;
-      padding: 0.62rem 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(15, 23, 42, 0.14);
-    }
-
-    /* Abas internas de compra e Pix */
-    .box-fluxo {
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      padding: 1.6rem;
-      box-shadow: var(--shadow);
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .resumo-selecao {
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.32);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.1rem;
-      margin: 1rem 0 1.2rem;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .campo-grupo {
-      display: flex;
-      flex-direction: column;
-      gap: 0.32rem;
-    }
-
-    .campo-grupo label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .campo-grupo input {
-      width: 100%;
-      padding: 0.68rem 0.85rem;
-      border-radius: 14px;
-      border: 1px solid rgba(15, 23, 42, 0.22);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 0.94rem;
-    }
-
-    .erro-form {
-      color: var(--danger);
-      font-size: 0.86rem;
-      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 0.75rem;
-      min-height: 1.2rem;
+      font-size: 1rem;
     }
 
-    .pix-caixa {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(37, 99, 235, 0.3);
-      border-radius: var(--radius-md);
-      padding: 1rem;
-      margin: 1rem 0;
+    .carrinho-botoes {
       display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .chave-pix-texto {
-      font-family: monospace;
-      font-size: 0.9rem;
-      background: rgba(15, 23, 42, 0.06);
-      padding: 0.6rem 0.75rem;
-      border-radius: 12px;
-      word-break: break-all;
-      color: var(--text);
-    }
-
-    .acoes-fluxo {
-      display: flex;
-      flex-direction: column;
       gap: 0.6rem;
-      margin-top: 0.8rem;
     }
 
-    .footer {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--glass-border);
-      padding: 1.1rem 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* Ajustes para celular */
     @media (max-width: 640px) {
-      body.pagina-principal {
-        background-attachment: scroll;
-      }
-
-      .container {
-        padding: 0 0.95rem;
-      }
-
-      .header {
-        padding: 0.85rem 0;
-      }
-
-      .logo-box {
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-      }
-
-      .brand h1 {
-        font-size: 1.05rem;
-      }
-
-      .brand .by-linha {
-        font-size: 0.78rem;
-      }
-
-      .nav {
-        width: 100%;
-        justify-content: space-between;
-        gap: 0.4rem;
-      }
-
-      .nav-btn,
-      .btn-sacola {
-        padding: 0.48rem 0.85rem;
-        font-size: 0.84rem;
-      }
-
-      main {
-        padding: 1.25rem 0 2.5rem;
-      }
-
-      .banner-boas-vindas,
-      .section-header,
-      .box-fluxo {
-        padding: 1.15rem 1.2rem;
-        border-radius: 20px;
-      }
-
-      .banner-boas-vindas h2 {
-        font-size: 1.2rem;
+      .marca h1 {
+        font-size: 1.08rem;
       }
 
       .grade-produtos {
         grid-template-columns: 1fr;
-        gap: 1rem;
       }
 
-      .card-img-wrap {
-        height: 175px;
-      }
-
-      aside {
-        top: 0.5rem;
-        right: 0.5rem;
-        width: calc(100vw - 1rem);
-        max-width: calc(100vw - 1rem);
-        height: calc(100vh - 1rem);
-        padding: 1.1rem;
+      .checkout-acoes {
+        flex-direction: column;
       }
     }
   </style>
 </head>
-<body data-pagina="loja" class="pagina-principal">
-  <header class="header">
-    <div class="container header-content">
-      <div class="brand">
-        <div class="logo-box" id="logo-loja">
-          <img
-            src="logo.png"
-            alt="Logo OFFLANE a melhor loja de campinas"
-            onerror="this.parentElement.classList.add('sem-img')"
-          />
-          <span class="logo-fallback">OL</span>
-        </div>
-        <div>
-          <h1>OFFLANE a melhor loja de campinas</h1>
-          <p class="by-linha">By: Gil &amp; Vitor</p>
-        </div>
+<body data-pagina="loja">
+  <header class="topo-vidro">
+    <div class="topo-inner">
+      <div class="marca">
+        <span class="marca-badge">CAMPINAS • SP</span>
+        <h1>OFFLANE a melhor loja de campinas</h1>
+        <p class="subtitulo">By: Gil &amp; Vitor</p>
       </div>
 
-      <nav class="nav">
-        <button class="nav-btn active" type="button" data-tab="loja">Loja</button>
-        <button class="nav-btn nav-ofertas" type="button" data-tab="ofertas">Ofertas</button>
-        <button id="btn-carrinho" type="button" class="btn-sacola">
+      <nav class="menu-abas" aria-label="Navegação da loja">
+        <button type="button" class="nav-btn active" data-tab="loja">Loja</button>
+        <button type="button" class="nav-btn" data-tab="ofertas">Ofertas</button>
+        <a href="admin.html" class="nav-btn nav-link">Admin</a>
+        <button type="button" id="btn-carrinho" class="btn-carrinho" aria-label="Abrir sacola">
           Sacola (<span id="qtd-itens">0</span>)
         </button>
       </nav>
@@ -764,115 +557,105 @@
 
   <main class="container">
     <section id="tab-loja" class="tab-section active">
-      <div class="banner-boas-vindas">
-        <div>
-          <span class="selo-bairro">Campinas • By: Gil &amp; Vitor</span>
-          <h2>OFFLANE a melhor loja de campinas</h2>
-          <p>Confira os itens disponíveis e aproveite as ofertas da loja.</p>
-        </div>
-        <span id="contador-loja" class="badge-info">0 itens</span>
+      <div class="section-head">
+        <h2>Produtos</h2>
+        <span id="contador-loja" class="pill-info">0 itens</span>
       </div>
       <div id="lista-produtos" class="grade-produtos"></div>
     </section>
 
     <section id="tab-ofertas" class="tab-section">
-      <div class="section-header">
-        <div>
-          <h2>Ofertas Especiais</h2>
-          <p class="muted">Produtos com desconto ativo na OFFLANE • By: Gil &amp; Vitor</p>
-        </div>
-        <span id="contador-ofertas" class="badge-oferta">0 em oferta</span>
+      <div class="section-head">
+        <h2>Ofertas</h2>
+        <span id="contador-ofertas" class="pill-info">0 em oferta</span>
       </div>
       <div id="lista-ofertas" class="grade-produtos"></div>
     </section>
 
     <section id="tab-checkout" class="tab-section">
-      <div class="box-fluxo">
-        <h2>Dados para Entrega e Conferência</h2>
-        <p class="muted">Preencha seus dados para conferência do Pix e entrega local em Campinas.</p>
+      <div class="checkout-card">
+        <h2>Finalizar compra</h2>
+        <p class="muted">Preencha seus dados para gerar as informações do Pix.</p>
 
-        <div id="resumo-checkout" class="resumo-selecao"></div>
+        <div id="resumo-checkout" class="resumo-box"></div>
 
-        <form id="form-checkout" class="form-grid" novalidate>
-          <div class="campo-grupo">
-            <label for="cliente-nome">Nome completo (igual ao do Pix)</label>
-            <input id="cliente-nome" type="text" placeholder="Seu nome completo" required />
+        <form id="form-checkout" class="form-checkout">
+          <div class="campo">
+            <label for="cliente-nome">Nome completo</label>
+            <input id="cliente-nome" type="text" required placeholder="Seu nome" />
           </div>
 
-          <div class="campo-grupo">
-            <label for="cliente-cpf">CPF (para conferência no comprovante Pix)</label>
-            <input id="cliente-cpf" type="text" placeholder="000.000.000-00" required />
+          <div class="campo">
+            <label for="cliente-cpf">CPF</label>
+            <input id="cliente-cpf" type="text" required placeholder="000.000.000-00" />
           </div>
 
-          <div class="campo-grupo">
-            <label for="cliente-residencia">Residência (endereço exato para entrega)</label>
-            <input id="cliente-residencia" type="text" placeholder="Rua, número, bairro, referência" required />
+          <div class="campo">
+            <label for="cliente-residencia">Residência / Endereço</label>
+            <input id="cliente-residencia" type="text" required placeholder="Rua, número, bairro, Campinas" />
           </div>
 
-          <div class="campo-grupo">
-            <label for="cliente-telefone">Número de telefone (WhatsApp para avisar da entrega)</label>
-            <input id="cliente-telefone" type="tel" placeholder="(19) 99999-9999" required />
+          <div class="campo">
+            <label for="cliente-telefone">Número de telefone</label>
+            <input id="cliente-telefone" type="tel" required placeholder="(19) 99999-9999" />
           </div>
 
-          <p id="erro-checkout" class="erro-form" aria-live="polite"></p>
+          <p id="erro-checkout" class="erro-txt" aria-live="polite"></p>
 
-          <button type="submit" class="btn-success">Comprar</button>
+          <div class="checkout-acoes">
+            <button type="button" id="btn-voltar-loja-checkout" class="btn-secundario">Voltar</button>
+            <button type="submit" class="btn-primario">Continuar para Pix</button>
+          </div>
         </form>
-
-        <div class="acoes-fluxo">
-          <button id="btn-voltar-loja-checkout" type="button" class="btn-secondary">Voltar para a loja</button>
-        </div>
       </div>
     </section>
 
     <section id="tab-pix" class="tab-section">
-      <div class="box-fluxo">
-        <h2>Instruções do Pix e Entrega</h2>
-        <p class="muted" style="margin-top: 0.45rem;">
-          Caso há algum problema com sua compra ou entrega chame este contato no whatssap para supporte:
-          <strong>+5519992621618 (Vitor Lopes)</strong>
-        </p>
-        <p class="muted" style="margin-top: 0.45rem;">
-          Copie a chave pix abaixo e faça um pix do valor de sua compra, que será avaliada por Gil e Vitor,
-          você sera informado sobre sua entrega no seu whatssap.
-        </p>
+      <div class="checkout-card">
+        <h2>Pagamento via Pix</h2>
+        <p class="muted">Copie a chave Pix abaixo e faça a transferência do valor indicado.</p>
 
-        <div id="resumo-pix" class="resumo-selecao"></div>
+        <div id="resumo-pix" class="resumo-box"></div>
 
-        <div class="pix-caixa">
-          <span class="muted small" style="margin-bottom: 0;">Chave Pix:</span>
-          <div id="chave-pix-valor" class="chave-pix-texto">d3cc2c8e-2d80-4b41-92e8-d310f4edd101</div>
-          <button id="btn-copiar-pix" type="button" class="btn-success">Copiar Pix</button>
-          <span id="status-copiar-pix" class="muted small" style="margin-bottom: 0;" aria-live="polite"></span>
+        <div class="pix-chave-box">
+          <span class="small muted">Chave Pix (Aleatória)</span>
+          <code id="chave-pix-texto">d3cc2c8e-2d80-4b41-92e8-d310f4edd101</code>
+          <button type="button" id="btn-copiar-pix" class="btn-primario">Copiar chave Pix</button>
+          <p id="status-copiar-pix" class="status-pix" aria-live="polite"></p>
         </div>
 
-        <div class="acoes-fluxo">
-          <button id="btn-voltar-inicio-pix" type="button" class="btn-secondary">Voltar para a loja</button>
-        </div>
+        <button
+          type="button"
+          id="btn-voltar-inicio-pix"
+          class="btn-secundario"
+          style="width: 100%; margin-top: 0.75rem;"
+        >
+          Voltar para a loja
+        </button>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>OFFLANE a melhor loja de campinas • By: Gil &amp; Vitor</p>
-    </div>
-  </footer>
-
-  <aside id="painel-carrinho" class="carrinho-fechado">
+  <aside id="painel-carrinho" class="carrinho-painel carrinho-fechado" aria-label="Sacola de compras">
     <div class="carrinho-topo">
-      <h2>Sua Sacola</h2>
-      <button id="fechar-carrinho" type="button" class="btn-icon" aria-label="Fechar sacola">✕</button>
+      <h3>Sua sacola</h3>
+      <button type="button" id="fechar-carrinho" class="btn-fechar" aria-label="Fechar sacola">✕</button>
     </div>
-    <ul id="itens-carrinho"></ul>
+
+    <ul id="itens-carrinho" class="lista-sacola"></ul>
+
     <div class="carrinho-rodape">
-      <p class="total-linha">Total: <strong id="total-carrinho">R$ 0,00</strong></p>
-      <p class="muted small">Escolha comprar um item específico ou o carrinho inteiro.</p>
-      <button id="btn-comprar-tudo" type="button" class="btn-success">Comprar sacola inteira</button>
-      <button id="btn-limpar" type="button" class="btn-secondary">Limpar sacola</button>
+      <div class="total-linha">
+        <span>Total</span>
+        <strong id="total-carrinho">R$ 0,00</strong>
+      </div>
+      <div class="carrinho-botoes">
+        <button type="button" id="btn-limpar" class="btn-secundario">Limpar</button>
+        <button type="button" id="btn-comprar-tudo" class="btn-primario" disabled>Comprar tudo</button>
+      </div>
     </div>
   </aside>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
