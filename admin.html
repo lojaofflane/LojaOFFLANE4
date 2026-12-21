@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin • OFFLANE a melhor loja de campinas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --success: #059669;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #475569;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+      --font-display: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      --font-body: "Inter", "Segoe UI", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      min-height: 100vh;
+      background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 50%, #ffedd5 100%);
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .topo-admin {
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.9), rgba(30, 58, 138, 0.86), rgba(109, 40, 217, 0.84));
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .topo-admin h1 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+    }
+
+    .topo-admin p {
+      font-size: 0.85rem;
+      color: #fde68a;
+    }
+
+    .btn-link,
+    .btn-aba {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    .btn-aba.ativa {
+      background: #fff;
+      color: #1e3a8a;
+    }
+
+    .card-vidro {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .login-box {
+      max-width: 420px;
+      margin: 2rem auto;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .campo label {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .campo input,
+    .campo textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      background: rgba(255, 255, 255, 0.92);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+    }
+
+    .btn-primario {
+      width: 100%;
+      border: 1px solid rgba(5, 150, 105, 0.45);
+      background: rgba(5, 150, 105, 0.2);
+      color: #065f46;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primario:hover {
+      background: rgba(5, 150, 105, 0.32);
+    }
+
+    .erro-txt {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      min-height: 1.1rem;
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    .barra-abas {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .barra-abas .btn-aba {
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text);
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    .barra-abas .btn-aba.ativa {
+      background: #1e3a8a;
+      color: #fff;
+      border-color: #1e3a8a;
+    }
+
+    .grade-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .lista-itens,
+    .grade-pedidos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .item-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .btn-excluir {
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      background: rgba(220, 38, 38, 0.12);
+      color: #991b1b;
+      padding: 0.52rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: auto;
+    }
+
+    .btn-concluir {
+      border: 1px solid rgba(5, 150, 105, 0.45);
+      background: rgba(5, 150, 105, 0.18);
+      color: #065f46;
+      padding: 0.58rem 0.9rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: auto;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 0.85rem 0.75rem 2.2rem;
+      }
+
+      .topo-admin,
+      .card-vidro {
+        padding: 1.05rem;
+        border-radius: 18px;
+      }
+
+      .lista-itens,
+      .grade-pedidos {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topo-admin">
+      <div>
+        <h1>Painel Admin • OFFLANE Campinas</h1>
+        <p>By: Gil &amp; Vitor</p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+        <a href="index.html" class="btn-link">Ver loja</a>
+        <button id="btn-sair-admin" type="button" class="btn-link oculto">Sair</button>
+      </div>
+    </header>
+
+    <section id="tela-login" class="card-vidro login-box">
+      <h2 style="margin-bottom: 0.4rem;">Entrar no painel</h2>
+      <p class="muted" style="margin-bottom: 1.1rem;">Acesso para gerenciamento local da loja.</p>
+
+      <form id="form-login-admin">
+        <div class="campo">
+          <label for="admin-usuario">Usuário</label>
+          <input id="admin-usuario" type="text" autocomplete="username" required />
+        </div>
+        <div class="campo">
+          <label for="admin-senha">Chave de acesso</label>
+          <input id="admin-senha" type="password" autocomplete="current-password" required />
+        </div>
+        <p id="erro-login-admin" class="erro-txt" aria-live="polite"></p>
+        <button type="submit" class="btn-primario">Entrar</button>
+      </form>
+    </section>
+
+    <section id="painel-logado" class="oculto">
+      <div class="barra-abas">
+        <button type="button" class="btn-aba ativa" data-aba-admin="produtos">Produtos</button>
+        <button type="button" class="btn-aba" data-aba-admin="pedidos">
+          Pedidos (<span id="qtd-pedidos-aba">0</span>)
+        </button>
+      </div>
+
+      <div id="aba-admin-produtos" class="card-vidro">
+        <h2 style="margin-bottom: 0.8rem;">Cadastrar produto</h2>
+        <form id="form-produto">
+          <div class="grade-form">
+            <div class="campo">
+              <label for="prod-nome">Nome</label>
+              <input id="prod-nome" type="text" required />
+            </div>
+            <div class="campo">
+              <label for="prod-preco">Preço (R$)</label>
+              <input id="prod-preco" type="number" step="0.01" min="0" required />
+            </div>
+            <div class="campo">
+              <label for="prod-desconto">Desconto (%)</label>
+              <input id="prod-desconto" type="number" min="0" max="99" value="0" />
+            </div>
+            <div class="campo">
+              <label for="prod-estoque">Estoque</label>
+              <input id="prod-estoque" type="number" min="0" value="1" required />
+            </div>
+          </div>
+          <div class="campo">
+            <label for="prod-imagem">Link da imagem (opcional)</label>
+            <input id="prod-imagem" type="url" placeholder="https://..." />
+          </div>
+          <div class="campo">
+            <label for="prod-desc">Descrição</label>
+            <textarea id="prod-desc" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn-primario">Salvar produto</button>
+        </form>
+
+        <div id="lista-produtos-admin" class="lista-itens"></div>
+      </div>
+
+      <div id="aba-admin-pedidos" class="card-vidro oculto">
+        <h2 style="margin-bottom: 0.35rem;">Pedidos recebidos</h2>
+        <p class="muted">Confira Nome, CPF, Telefone e Local. Ao clicar em Concluir entrega, o pedido é excluído.</p>
+        <div id="lista-pedidos-admin" class="grade-pedidos"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const CHAVE_PRODUTOS = "offlane_produtos_v1";
+    const CHAVE_PEDIDOS = "offlane_pedidos_v1";
+    const CHAVE_SESSAO_ADMIN = "offlane_admin_logado_v1";
+
+    const telaLogin = document.getElementById("tela-login");
+    const painelLogado = document.getElementById("painel-logado");
+    const formLogin = document.getElementById("form-login-admin");
+    const erroLogin = document.getElementById("erro-login-admin");
+    const btnSair = document.getElementById("btn-sair-admin");
+    const formProduto = document.getElementById("form-produto");
+
+    function lerProdutos() {
+      try {
+        const raw = localStorage.getItem(CHAVE_PRODUTOS);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarProdutos(lista) {
+      localStorage.setItem(CHAVE_PRODUTOS, JSON.stringify(lista));
+    }
+
+    function lerPedidos() {
+      try {
+        const raw = localStorage.getItem(CHAVE_PEDIDOS);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarPedidos(lista) {
+      localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(lista));
+    }
+
+    function formatarReal(v) {
+      return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function mostrarPainel(logado) {
+      if (logado) {
+        telaLogin.classList.add("oculto");
+        painelLogado.classList.remove("oculto");
+        btnSair.classList.remove("oculto");
+        renderizarProdutosAdmin();
+        renderizarPedidosAdmin();
+      } else {
+        telaLogin.classList.remove("oculto");
+        painelLogado.classList.add("oculto");
+        btnSair.classList.add("oculto");
+      }
+    }
+
+    formLogin.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const usuario = document.getElementById("admin-usuario").value.trim();
+      const senha = document.getElementById("admin-senha").value.trim();
+
+      if (!usuario || !senha) {
+        erroLogin.textContent = "Preencha usuário e chave de acesso.";
+        return;
+      }
+
+      // Validação local simples no navegador (não substitui proteção real no servidor)
+      const usuarioValido = usuario.toLowerCase() === "gillopes";
+      const senhaValida = senha === "Gil2012";
+
+      if (!usuarioValido || !senhaValida) {
+        erroLogin.textContent = "Usuário ou chave incorretos.";
+        return;
+      }
+
+      erroLogin.textContent = "";
+      sessionStorage.setItem(CHAVE_SESSAO_ADMIN, "1");
+      mostrarPainel(true);
+    });
+
+    btnSair.addEventListener("click", () => {
+      sessionStorage.removeItem(CHAVE_SESSAO_ADMIN);
+      mostrarPainel(false);
+    });
+
+    document.querySelectorAll(".btn-aba[data-aba-admin]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const alvo = btn.dataset.abaAdmin;
+        document.querySelectorAll(".btn-aba[data-aba-admin]").forEach((b) => {
+          b.classList.toggle("ativa", b.dataset.abaAdmin === alvo);
+        });
+        document.getElementById("aba-admin-produtos").classList.toggle("oculto", alvo !== "produtos");
+        document.getElementById("aba-admin-pedidos").classList.toggle("oculto", alvo !== "pedidos");
+        if (alvo === "pedidos") renderizarPedidosAdmin();
+      });
+    });
+
+    formProduto.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("prod-nome").value.trim();
+      const preco = Number(document.getElementById("prod-preco").value);
+      const desconto = Number(document.getElementById("prod-desconto").value || 0);
+      const estoque = Math.max(0, Number(document.getElementById("prod-estoque").value || 0));
+      const imagem = document.getElementById("prod-imagem").value.trim();
+      const descricao = document.getElementById("prod-desc").value.trim();
+
+      if (!nome || preco < 0) return;
+
+      const lista = lerProdutos();
+      lista.push({
+        id: Date.now(),
+        nome,
+        preco,
+        desconto,
+        estoque,
+        imagem,
+        descricao,
+      });
+      salvarProdutos(lista);
+      formProduto.reset();
+      document.getElementById("prod-desconto").value = "0";
+      document.getElementById("prod-estoque").value = "1";
+      renderizarProdutosAdmin();
+    });
+
+    window.excluirProdutoAdmin = function (id) {
+      const atualizados = lerProdutos().filter((p) => Number(p.id) !== Number(id));
+      salvarProdutos(atualizados);
+      renderizarProdutosAdmin();
+    };
+
+    function renderizarProdutosAdmin() {
+      const alvo = document.getElementById("lista-produtos-admin");
+      const lista = lerProdutos();
+
+      if (!lista.length) {
+        alvo.innerHTML = `<p class="muted">Nenhum produto cadastrado ainda.</p>`;
+        return;
+      }
+
+      alvo.innerHTML = lista
+        .map(
+          (p) => `
+            <article class="item-card">
+              <strong>${p.nome}</strong>
+              <span class="muted">${formatarReal(p.preco)} • Desconto: ${p.desconto || 0}% • Estoque: ${p.estoque}</span>
+              <button type="button" class="btn-excluir" onclick="excluirProdutoAdmin(${p.id})">Excluir</button>
+            </article>
+          `
+        )
+        .join("");
+    }
+
+    window.concluirEntregaAdmin = function (idPedido) {
+      const atualizados = lerPedidos().filter((p) => Number(p.id) !== Number(idPedido));
+      salvarPedidos(atualizados);
+      renderizarPedidosAdmin();
+    };
+
+    function renderizarPedidosAdmin() {
+      const alvo = document.getElementById("lista-pedidos-admin");
+      const contadorAba = document.getElementById("qtd-pedidos-aba");
+      const pedidos = lerPedidos();
+
+      if (contadorAba) contadorAba.textContent = String(pedidos.length);
+
+      if (!pedidos.length) {
+        alvo.innerHTML = `<p class="muted">Nenhum pedido pendente no momento.</p>`;
+        return;
+      }
+
+      alvo.innerHTML = pedidos
+        .map((ped) => {
+          const itensTxt = Array.isArray(ped.itens)
+            ? ped.itens.map((i) => `${i.qtd || 1}x ${i.nome}`).join(", ")
+            : "Itens da sacola";
+
+          return `
+            <article class="item-card">
+              <div style="display:flex; justify-content:space-between; gap:0.5rem;">
+                <strong>${ped.nome || "Cliente"}</strong>
+                <strong>${formatarReal(ped.total)}</strong>
+              </div>
+              <p class="muted">${ped.criadoEm || ""}</p>
+              <p><strong>Nome:</strong> ${ped.nome || "-"}</p>
+              <p><strong>CPF:</strong> ${ped.cpf || "-"}</p>
+              <p><strong>Telefone:</strong> ${ped.telefone || "-"}</p>
+              <p><strong>Local:</strong> ${ped.residencia || "-"}</p>
+              <p><strong>Itens:</strong> ${itensTxt}</p>
+              <button type="button" class="btn-concluir" onclick="concluirEntregaAdmin(${ped.id})">
+                Concluir entrega
+              </button>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    mostrarPainel(sessionStorage.getItem(CHAVE_SESSAO_ADMIN) === "1");
+  </script>
+</body>
+</html>
