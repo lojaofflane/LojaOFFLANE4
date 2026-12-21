@@ -1,35 +1,31 @@
-const CHAVE_PRODUTOS = "offlane_produtos_v1";
-const CHAVE_PEDIDOS = "offlane_pedidos_v1";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {
+  getDatabase,
+  ref,
+  set,
+  onValue,
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBdaAFc1-bixxgttheYmy_Oz0aK82MHBqQ",
+  authDomain: "offlane-campinas.firebaseapp.com",
+  databaseURL: "https://offlane-campinas-default-rtdb.firebaseio.com",
+  projectId: "offlane-campinas",
+  storageBucket: "offlane-campinas.firebasestorage.app",
+  messagingSenderId: "493083376001",
+  appId: "1:493083376001:web:406b66daea0bf69c1d9080",
+  measurementId: "G-PB8Z4FZLWS",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
 const CHAVE_PIX = "d3cc2c8e-2d80-4b41-92e8-d310f4edd101";
 const PAGINA = document.body.dataset.pagina || "loja";
 
-let produtos = lerProdutosSalvos();
+let produtos = [];
 let sacola = [];
 let selecaoAtualCompra = null; // { modo: "item" | "tudo", itens: [...], total: number }
-
-function lerProdutosSalvos() {
-  try {
-    const raw = localStorage.getItem(CHAVE_PRODUTOS);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function lerPedidosSalvos() {
-  try {
-    const raw = localStorage.getItem(CHAVE_PEDIDOS);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function salvarPedidos(lista) {
-  localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(lista));
-}
 
 function formatarReal(valor) {
   return Number(valor || 0).toLocaleString("pt-BR", {
@@ -71,7 +67,7 @@ function criarCardProduto(p) {
   const temDesconto = Number(p.desconto) > 0;
   const precoFinal = calcularPrecoFinal(p.preco, p.desconto);
   const estoqueMax = Math.max(0, Number(p.estoque) || 0);
-  const qtdNaSacola = sacola.filter((item) => item.id === p.id).length;
+  const qtdNaSacola = sacola.filter((item) => Number(item.id) === Number(p.id)).length;
   const semEstoque = estoqueMax <= 0;
   const atingiuLimite = qtdNaSacola >= estoqueMax;
 
@@ -114,8 +110,6 @@ function criarCardProduto(p) {
 }
 
 function renderizarLoja() {
-  produtos = lerProdutosSalvos();
-
   const listaProdutos = document.getElementById("lista-produtos");
   const listaOfertas = document.getElementById("lista-ofertas");
   const contadorLoja = document.getElementById("contador-loja");
@@ -224,71 +218,8 @@ function preencherResumoPix(dadosPedido) {
   `;
 }
 
-function registrarPedidoNoAdmin(pedido) {
-  const pedidos = lerPedidosSalvos();
-  pedidos.unshift(pedido);
-  salvarPedidos(pedidos);
-}
-
-/* Funções usadas também na aba de Pedidos do painel admin */
-function concluirEntrega(idPedido) {
-  const atualizados = lerPedidosSalvos().filter((p) => Number(p.id) !== Number(idPedido));
-  salvarPedidos(atualizados);
-  renderizarPedidos();
-}
-
-function renderizarPedidos() {
-  const container = document.getElementById("lista-pedidos-admin");
-  const contador = document.getElementById("contador-pedidos");
-  if (!container) return;
-
-  const pedidos = lerPedidosSalvos();
-
-  if (contador) {
-    contador.textContent = `${pedidos.length} ${pedidos.length === 1 ? "pedido" : "pedidos"}`;
-  }
-
-  if (!pedidos.length) {
-    container.innerHTML = `<div class="estado-vazio">Nenhum pedido pendente no momento.</div>`;
-    return;
-  }
-
-  container.innerHTML = pedidos
-    .map((pedido) => {
-      const itensTexto =
-        Array.isArray(pedido.itens) && pedido.itens.length
-          ? pedido.itens.map((i) => `${i.qtd || 1}x ${i.nome}`).join(", ")
-          : "Itens da sacola";
-
-      return `
-        <article class="card-pedido-admin">
-          <div class="pedido-topo">
-            <div>
-              <h3>${pedido.nome || "Cliente"}</h3>
-              <span class="muted small">${pedido.criadoEm || ""}</span>
-            </div>
-            <strong class="preco-atual">${formatarReal(pedido.total)}</strong>
-          </div>
-
-          <div class="pedido-dados">
-            <p><strong>Nome:</strong> ${pedido.nome || "-"}</p>
-            <p><strong>CPF:</strong> ${pedido.cpf || "-"}</p>
-            <p><strong>Telefone:</strong> ${pedido.telefone || "-"}</p>
-            <p><strong>Local:</strong> ${pedido.residencia || "-"}</p>
-            <p><strong>Itens:</strong> ${itensTexto}</p>
-          </div>
-
-          <button
-            type="button"
-            class="btn-concluir-entrega"
-            onclick="concluirEntrega(${pedido.id})"
-          >
-            Concluir entrega
-          </button>
-        </article>
-      `;
-    })
-    .join("");
+async function registrarPedidoNoAdmin(pedido) {
+  await set(ref(db, `pedidos/${pedido.id}`), pedido);
 }
 
 if (PAGINA === "loja") {
@@ -303,6 +234,12 @@ if (PAGINA === "loja") {
   const btnVoltarPix = document.getElementById("btn-voltar-inicio-pix");
   const btnCopiarPix = document.getElementById("btn-copiar-pix");
   const statusCopiarPix = document.getElementById("status-copiar-pix");
+
+  onValue(ref(db, "produtos"), (snapshot) => {
+    const val = snapshot.val();
+    produtos = val ? Object.values(val) : [];
+    renderizarLoja();
+  });
 
   if (btnCarrinho && painel) {
     btnCarrinho.addEventListener("click", () => {
@@ -344,7 +281,7 @@ if (PAGINA === "loja") {
   }
 
   if (formCheckout) {
-    formCheckout.addEventListener("submit", (event) => {
+    formCheckout.addEventListener("submit", async (event) => {
       event.preventDefault();
 
       const nome = document.getElementById("cliente-nome")?.value.trim() || "";
@@ -377,7 +314,14 @@ if (PAGINA === "loja") {
         criadoEm: new Date().toLocaleString("pt-BR"),
       };
 
-      registrarPedidoNoAdmin(pedidoFinal);
+      try {
+        await registrarPedidoNoAdmin(pedidoFinal);
+      } catch {
+        if (erroCheckout) {
+          erroCheckout.textContent = "Não foi possível enviar o pedido. Tente novamente.";
+        }
+        return;
+      }
 
       if (selecaoAtualCompra.modo === "tudo") {
         sacola = [];
@@ -446,7 +390,6 @@ if (PAGINA === "loja") {
   });
 
   window.adicionarSacola = function (id) {
-    produtos = lerProdutosSalvos();
     const prod = produtos.find((p) => Number(p.id) === Number(id));
     if (!prod) return;
 
@@ -489,7 +432,7 @@ if (PAGINA === "loja") {
           id: Number(id),
           nome: itensDoId[0].nome,
           preco: itensDoId[0].preco,
-          qtd: itensDoId.length,
+          qtd: itensDoId[0].qtd ?? itensDoId.length,
         },
       ],
       total: totalItem,
